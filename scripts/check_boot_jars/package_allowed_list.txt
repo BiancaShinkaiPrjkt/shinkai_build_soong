@@ -249,6 +249,8 @@ qcom.fmradio
 
 # Xiaomi adds
 com\.xiaomi\..*
+# Xiaomi stuffs
+com.xiaomi.ims
 
 ###################################################
 # IFAA Manager used for Alipay and/or WeChat payment
