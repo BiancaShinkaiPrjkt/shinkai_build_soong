@@ -151,6 +151,14 @@ def parse_args():
     config['ProductManufacturer'] = config['SystemManufacturer']
     config['ProductModel'] = config['SystemModel']
     config['DeviceProduct'] = config['SystemName']
+    if not any(v.startswith("BuildFlavor=") for v in overrides):
+      config["BuildFlavor"] = get_build_flavor(config)
+    if not any(v.startswith("BuildDesc=") or v.startswith("BuildSystemDesc=") for v in overrides):
+      config["BuildSystemDesc"] = (
+          f"{config['DeviceName']}-{config['BuildVariant']} "
+          f"{config['Platform_version_name']} {config['BuildId']} "
+          f"{config['BuildNumber']} {config['BuildVersionTags']}"
+      )
 
   append_additional_system_props(args)
   append_additional_vendor_props(args)
@@ -385,6 +393,7 @@ def append_additional_system_props(args):
   if config["BuildVariant"] == "user" or config["BuildVariant"] == "userdebug":
     # Target is secure in user builds.
     props.append("ro.secure=1")
+    props.append("security.perf_harden=1")
     # at least one app (Revolut) refuses to work with yellow verifiedbootstate
     props.append("ro.appcompat_override.ro.boot.verifiedbootstate=green")
 
